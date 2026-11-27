@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Direct Market | Quantum Minds</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo">🌱</span><span>Farmer Direct Market<small>Quantum Minds</small></span></a>
+  <nav>
+    <a href="#home">Home</a><a href="#shop">Shop</a><a href="#compare">Price Compare</a>
+    <a href="#track">Track Order</a><a href="#admin">Admin</a>
+  </nav>
+  <button class="cart-pill" onclick="showCart()">🛒 Cart <b id="cart-count">0</b></button>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-copy">
+    <span class="eyebrow">FRESH FROM LOCAL FARMS</span>
+    <h1>Good food.<br><em>Fair prices.</em><br>Delivered fresh.</h1>
+    <p>Shop fresh vegetables and fruits directly from farmers. Compare prices, order online and follow your delivery.</p>
+    <a class="btn" href="#shop">Shop fresh produce →</a>
+  </div>
+  <div class="hero-art"><div class="art-circle">🥬 🍅 🥕<br>🍎 🍌 🥭</div><span class="art-tag">Fresh • Local • Healthy</span></div>
+</section>
+
+<section class="features">
+  <div>🌾 <b>Direct from farmers</b><small>Support local growers</small></div>
+  <div>🧺 <b>Fresh produce</b><small>Vegetables and fruits</small></div>
+  <div>⏱️ <b>10-min preparation target</b><small>Preparation countdown after confirmation</small></div>
+  <div>🚚 <b>Order tracking</b><small>Follow every order update</small></div>
+</section>
+
+<main>
+<section class="section" id="shop">
+  <div class="section-head"><div><span class="eyebrow">OUR MARKET</span><h2>Fresh vegetables & fruits</h2></div>
+    <input id="search" class="search" placeholder="Search produce..." oninput="renderProducts()">
+  </div>
+  <div class="filters">
+    <button class="filter active" onclick="setCategory('All',this)">All</button>
+    <button class="filter" onclick="setCategory('Vegetables',this)">🥬 Vegetables</button>
+    <button class="filter" onclick="setCategory('Fruits',this)">🍎 Fruits</button>
+  </div>
+  <div class="product-grid" id="products"></div>
+</section>
+
+<section class="section compare-section" id="compare">
+  <span class="eyebrow">SMART SHOPPING</span><h2>Price comparison calculator</h2>
+  <p class="muted">Compare the market reference price with our farmer-direct price.</p>
+  <div class="compare-card">
+    <label>Choose product<select id="compare-product" onchange="calculateCompare()"></select></label>
+    <label>Quantity (kg)<input id="compare-qty" type="number" min="0.1" step="0.1" value="1" oninput="calculateCompare()"></label>
+    <div class="compare-result"><small>Estimated savings</small><strong id="savings">₹0.00</strong><span id="compare-detail"></span></div>
+  </div>
+</section>
+
+<section class="section track-section" id="track">
+  <span class="eyebrow">YOUR DELIVERY</span><h2>Track your order</h2>
+  <p class="muted">Enter your order ID to view the latest status. Updates are shared by the admin.</p>
+  <div class="track-search"><input id="track-id" placeholder="Example: FDM123456"><button class="btn" onclick="trackOrder()">Track order</button></div>
+  <div id="tracking-result"></div>
+</section>
+
+<section class="section admin-section" id="admin">
+  <div class="section-head"><div><span class="eyebrow">STORE CONTROL</span><h2>Admin dashboard</h2></div><span class="admin-note">Demo admin • no password configured</span></div>
+  <div class="admin-stats" id="admin-stats"></div>
+  <div class="table-wrap"><table><thead><tr><th>Order</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Update</th></tr></thead><tbody id="orders-table"></tbody></table></div>
+  <p class="small muted">For a public live store, protect this dashboard with authentication and connect a secure backend. This static demo stores data in this browser only.</p>
+</section>
+</main>
+
+<footer><div class="brand"><span class="logo">🌱</span><span>Farmer Direct Market<small>Quantum Minds</small></span></div><p>Fresh choices. Fair prices. Stronger farmers.</p><small>© 2026 Quantum Minds • Student project demo</small></footer>
+
+<div class="modal-backdrop" id="cart-modal" onclick="if(event.target===this)closeCart()">
+  <div class="modal">
+    <div class="modal-head"><h2>Your cart</h2><button class="icon-btn" onclick="closeCart()">✕</button></div>
+    <div id="cart-items"></div>
+    <div class="bill" id="cart-bill"></div>
+    <h3>Delivery details</h3>
+    <form id="checkout-form" onsubmit="placeOrder(event)">
+      <div class="form-grid">
+        <input id="customer-name" required placeholder="Full name">
+        <input id="customer-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number">
+      </div>
+      <textarea id="customer-address" required placeholder="Full delivery address"></textarea>
+      <label>Delivery option<select id="delivery-option"><option value="40">Standard delivery • ₹40</option><option value="60">Priority delivery • ₹60</option></select></label>
+      <button class="btn full" type="submit">Place order</button>
+      <p class="small muted">Demo checkout: order is saved in this browser. Online payment is not enabled.</p>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
