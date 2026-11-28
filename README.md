@@ -1,41 +1,104 @@
-# Farmer Direct Market — Quantum Minds
+# 🌾 Farmer Direct Market
 
-A beginner-friendly HTML, CSS and JavaScript student project with:
-- Vegetable and fruit catalogue (sample prices)
-- Search and category filters
-- Shopping cart with quantity controls
-- Delivery address and checkout form
-- Delivery fee and bill calculation
-- Order ID and customer order tracking
-- 10-minute preparation target countdown
-- Admin dashboard to update order statuses
-- Price comparison calculator
-- Browser localStorage persistence
+**Reduce middlemen, increase farmer income.**
 
-## Run locally
-1. Download and extract the ZIP.
-2. Open `index.html` in Chrome, Edge or Firefox.
-3. Add products to cart and place a test order.
-4. Copy the generated order ID into Track Order.
-5. Use the Admin section to change the order status.
+Farmer Direct Market is a web app that connects farmers directly with buyers. Farmers list their vegetables, fruits and grains. Buyers compare prices, place orders, receive a bill with an order number, and follow delivery. No sign-in is needed.
 
-## Publish with GitHub Pages
-1. Open your GitHub repository.
-2. Upload `index.html`, `style.css`, `script.js`, and `README.md` to the repository root.
-3. Commit the files to the `main` branch.
-4. Open **Settings → Pages**.
-5. Under Build and deployment, select **Deploy from a branch**.
-6. Choose branch **main** and folder **/(root)**, then Save.
-7. Wait for GitHub Pages to publish and open the website URL.
+## 🔗 Live website
 
-## Important demo limitations
-This is a front-end demonstration. Orders and admin updates are saved in the browser's localStorage, so they are not shared between different customers or devices. The admin dashboard is not password protected. Do not use it to collect real customer data or accept real payments.
+**[Open the live website](https://hariprabakaran1820-alt.github.io/Farmer-direct-market2/)**
 
-A real production service needs a secure backend/database, admin authentication, server-side order creation, a notification provider, and a delivery-person app/device that shares GPS location with customer consent. GitHub Pages alone cannot provide secure multi-user order storage or live GPS tracking.
+`https://hariprabakaran1820-alt.github.io/Farmer-direct-market2/`
 
-The 10-minute timer is a preparation target measured from order placement in this demo. It is not a guarantee that the order will be ready or delivered within 10 minutes.
+Source code: [https://github.com/hariprabakaran1820-alt/Farmer-direct-market2](https://github.com/hariprabakaran1820-alt/Farmer-direct-market2)
 
-## Customise
-- Edit product names, emojis, prices and reference market prices in `script.js`.
-- Update delivery fees in the `delivery-option` selector in `index.html`.
-- Add a real WhatsApp order number only after you have one; this demo currently does not send WhatsApp messages.
+
+Built by **Team Quantum Minds**, students of SKCET.
+
+---
+
+## Modules
+
+| No. | Module | What it does |
+|-----|--------|--------------|
+| 1 | User Registration | Farmer and buyer details are entered once, with no password. A phone number identifies the user. |
+| 2 | Farmer Product Listing | Add crop name, quantity, price and availability. |
+| 3 | Buyer Marketplace | Browse products, filter by category, search, sort and compare prices. The lowest price is highlighted. |
+| 4 | Order & Payment | Place an order and record payment details (UPI, card, bank transfer or cash on delivery). |
+| 5 | Delivery Tracking | Shows order status: Placed, Packed, Out for delivery, Delivered. |
+
+## Features
+
+- **Two dashboards**
+  - *Farmer dashboard:* overview (crops listed, orders to handle, delivered orders, earnings), my crops, and orders with status buttons.
+  - *Buyer dashboard:* marketplace, place order, and my orders with tracking and summary.
+- **Farmer price vs middlemen price:** the farmer sets both prices for each crop. Buyers see the middlemen price crossed out, the percentage they save, and can sort by biggest saving. The home page and every bill show how much buyers have saved.
+- **Crop of the day:** the home page highlights one crop each day with its saving and an Order now button.
+- **Biggest savings today:** a simple bar chart of the five crops where buyers save the most.
+- **Farmer ratings:** buyers rate the farmer with 1 to 5 stars after delivery. The average shows on the marketplace and on the farmer's overview.
+- **Income booster:** farmers enter how much middlemen pay them now and their direct price, and see the extra income per month and per year.
+- **Full crop list:** 32 vegetables, 24 fruits and rice, each with an emoji and a typical price.
+- **Bill with order number:** each order gets a number (FDM1001, FDM1002, ...) and a bill. The bill can be sent to the buyer's WhatsApp number or printed and saved as a PDF.
+- **Order notification:** buttons open WhatsApp or SMS with the order details ready to send to the farmer.
+- **Price calculator:** compares the farmer's price with the market price and shows the saving.
+- **Home, About and Contact pages.**
+
+## How to use
+
+**Farmer**
+1. Open **Farmer dashboard** and enter name, phone number and village.
+2. Go to **My crops** and add crops with quantity and price.
+3. Go to **Orders** to see incoming orders, and press the status button as the order moves along.
+
+**Buyer**
+1. Open **Buyer dashboard** and browse the **Marketplace**.
+2. Press **Order this** on a crop, then fill in name, phone, WhatsApp number, address, quantity and payment.
+3. Check **My orders** for the bill, the delivery tracker and the buttons to send the bill and order by WhatsApp.
+
+Demo farmers are available with the phone numbers `9000000001` and `9000000002`.
+
+## Run it on your computer
+
+There is nothing to install. Download `index.html` and open it in a web browser.
+
+## Put it online with GitHub Pages
+
+1. Create a public repository on GitHub.
+2. Upload `index.html` to the main folder of the repository.
+3. Open **Settings → Pages**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+4. After about a minute the site is live at `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
+
+## Settings you can change
+
+Open `index.html` and look near the top of the `<script>` section:
+
+| Setting | Meaning |
+|---------|---------|
+| `CUR` | Currency symbol (default `₹`). |
+| `COUNTRY_CODE` | Added in front of 10-digit phone numbers for WhatsApp and SMS (default `91`). |
+| `OWNER_PHONE` | Optional 10-digit number that also gets a "WhatsApp project owner" button for every order. |
+| `CROPS` | The crop list, with emoji, category and typical middlemen (market) price. Sample farmer prices are set between 70% and 86% of it. |
+
+## Limitations
+
+- **Data stays in each visitor's browser.** The site is static and uses the browser's `localStorage`. A listing made on one device does not appear on another. For shared data, add a backend such as Firebase or Supabase.
+- **No sign-in means no privacy.** Anyone who knows a phone number can open that farmer's dashboard or look up that buyer's orders.
+- **WhatsApp and SMS are not sent automatically.** The buttons open the app with the message ready, and the user presses send. Automatic sending needs the WhatsApp Business API or an SMS service on a server.
+- **Payments are only recorded.** The site does not move money. Real payments need a payment gateway such as Razorpay.
+
+## Built with
+
+- HTML, CSS and JavaScript in a single file (`index.html`), with no frameworks
+- Browser `localStorage` for data
+- Google Fonts (Bricolage Grotesque and Source Sans 3)
+- GitHub Pages for hosting
+
+## Team
+
+**Quantum Minds** (students of SKCET)
+
+- Divyasri S
+- Hari Prabakaran S
+- Ishaanath Gokul I
+
+© 2026 Farmer Direct Market
